@@ -82,3 +82,6 @@ screens
 
 # vscode workspace settings
 *.code-workspace
+
+# Claude Code per-user settings
+.claude/settings.local.json
