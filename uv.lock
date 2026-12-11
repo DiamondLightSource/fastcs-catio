@@ -727,12 +727,13 @@ wheels = [
 
 [[package]]
 name = "fastcs"
-version = "0.14.5b1"
+version = "0.15.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aioserial" },
     { name = "fastapi", extra = ["standard"] },
     { name = "ipython" },
+    { name = "jinja2" },
     { name = "loguru" },
     { name = "numpy" },
     { name = "pydantic" },
@@ -740,9 +741,9 @@ dependencies = [
     { name = "ruamel-yaml" },
     { name = "stdio-socket" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d2/8d/2ce6c9a1b11df5d7f4a3259f81eac16f26d145485ba4d9672bff8b4a801e/fastcs-0.14.5b1.tar.gz", hash = "sha256:5c0ee8af5ceae04d5994b30651ff67bc96d9a2bebf7f995b4b28746050f78d07", size = 421586, upload-time = "2026-11-03T17:17:26.622Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/21/65/65db5edd88afb6819aa70fbdb80cbebfe2ebb36f726d6c327ec330da2dad/fastcs-0.15.0.tar.gz", hash = "sha256:fcc8c91371d32281b3d76fdf7004a7879581ab9e119d020c8fb5547cf4023297", size = 437713, upload-time = "2026-12-08T16:10:42.237Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b0/e3/cf7473a197ae116c2205f29ce32c096ff1db8209a79f751924081566dc5f/fastcs-0.14.5b1-py3-none-any.whl", hash = "sha256:a69412ca709a995993935f28fab273ab280fc05d4a332c7950e73a3a7ff10a68", size = 96376, upload-time = "2026-11-03T17:17:24.998Z" },
+    { url = "https://files.pythonhosted.org/packages/cb/07/3a98afddc8c82af5c6db807634b239cdab26ad7a4faf9094da98e2f14d3a/fastcs-0.15.0-py3-none-any.whl", hash = "sha256:34fcadee62f688867d160f8804ac8af8d788d41f4baff7a50a2063af99427483", size = 105389, upload-time = "2026-12-08T16:10:40.792Z" },
 ]
 
 [package.optional-dependencies]
@@ -793,7 +794,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "fastcs", extras = ["epics"], specifier = "==0.14.5b1" },
+    { name = "fastcs", extras = ["epics"], specifier = "==0.15.0" },
     { name = "httpx", marker = "extra == 'terminals'", specifier = ">=0.27.0" },
     { name = "nicegui", specifier = ">=3.6.1" },
     { name = "nicegui", marker = "extra == 'terminals'", specifier = ">=2.0.0" },
@@ -2801,14 +2802,14 @@ wheels = [
 
 [[package]]
 name = "stdio-socket"
-version = "1.4.0"
+version = "1.4.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4a/7b/ea34ec394e3ca4b60de1538f2e80ec1e1f8c1acdc4cde61c30debf953298/stdio_socket-1.4.0.tar.gz", hash = "sha256:a7c0735624365031dbe1df9d23f38331261b1bda40c2f40916f42f70cb4e7a21", size = 74805, upload-time = "2026-01-14T08:45:44.484Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3a/68/edb212723578a4227aa3ca4a3db61e385e590461ec7071ecd32c46e568e6/stdio_socket-1.4.1.tar.gz", hash = "sha256:700c0c10e0165052b846ca3972dfcfefb38333411ead71e410c980a893bf5ae5", size = 75945, upload-time = "2026-06-16T10:17:09.274Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/be/16/dec7ff35833eef742791aa48fee09a6873689dd9a0e72a11195167ce06aa/stdio_socket-1.4.0-py3-none-any.whl", hash = "sha256:8443cac5f742dfe97580b46c3948535202acf1daa0165bea190370402733de30", size = 16307, upload-time = "2026-01-14T08:45:43.505Z" },
+    { url = "https://files.pythonhosted.org/packages/28/8a/00b24992a38a987912a460e18958d1637369aa8b32b75badedd447aa8431/stdio_socket-1.4.1-py3-none-any.whl", hash = "sha256:e8797c5e5884b1bbfddf63c655a1e323549b6c3ffde0f4ccd374b73288e9ffcf", size = 16492, upload-time = "2026-06-16T10:17:08.35Z" },
 ]
 
 [[package]]
