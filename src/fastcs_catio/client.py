@@ -701,7 +701,7 @@ class AsyncioADSClient:
                     )
                     cls = RESPONSE_CLASS[CommandId(header.command_id)]
                     response = cls.from_bytes(body)
-                    self.__response_events[header.invoke_id].set(response)
+                    self.__response_events.pop(header.invoke_id).set(response)
 
             except AssertionError as err:
                 logger.error(err)

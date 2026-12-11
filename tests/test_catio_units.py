@@ -12,7 +12,9 @@ Run the tests with:
 python -m pytest tests/test_catio_units.py -v
 """
 
+import asyncio
 from datetime import datetime
+from pathlib import Path
 from typing import Literal, cast, get_type_hints
 
 import numpy as np
@@ -1732,3 +1734,32 @@ class TestClientApiDispatch:
             await client.command("missing")
         with pytest.raises(ValueError, match="No API method found for query"):
             await client.query("missing")
+
+
+class TestClientResponseEvents:
+    """The client must not keep a ResponseEvent per request once it is answered."""
+
+    @pytest.mark.asyncio
+    async def test_response_events_do_not_grow_with_requests(self):
+        from ads_sim.server import ADSSimServer
+
+        config = Path(__file__).parent / "ads_sim" / "server_config_CX7000_cs2.yaml"
+        sim = ADSSimServer(
+            port=0, udp_port=0, config_path=config, enable_notifications=False
+        )
+        await sim.start()
+        assert sim.server is not None
+        port = sim.server.sockets[0].getsockname()[1]
+        client = await AsyncioADSClient.connected_to(
+            "127.0.0.1", "127.0.0.1.1.1", 300, ads_port=port
+        )
+        try:
+            netid = AmsNetId.from_string("127.0.0.1.1.1")
+            async with asyncio.timeout(10):
+                for _ in range(200):
+                    await client._get_states(netid=netid, port=300)
+            events = client._AsyncioADSClient__response_events  # type: ignore[attr-defined]
+            assert len(events) == 0
+        finally:
+            await client.close()
+            await sim.stop()
